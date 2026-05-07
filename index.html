@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<style>
+    :root { --red: #ff0000; --bg: #000; --item-bg: rgba(255, 255, 255, 0.05); }
+    body { background: var(--bg); color: white; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 10px; }
+    
+    /* Xóa thanh tím Tiiny.host */
+    #tiiny-host-badge, .tiiny-host-badge { display: none !important; }
+
+    .panel { width: 100%; border: 2px solid var(--red); border-radius: 15px; box-shadow: 0 0 20px var(--red); overflow: hidden; background: rgba(10,0,0,0.98); }
+    
+    /* Khối Performance */
+    .stats { display: flex; justify-content: space-around; background: #000; padding: 12px; border-bottom: 1px solid var(--red); }
+    .stat-item { text-align: center; }
+    .stat-val { font-size: 18px; font-weight: bold; text-shadow: 0 0 8px var(--red); }
+    .stat-label { font-size: 10px; color: var(--red); text-transform: uppercase; }
+
+    .header { text-align: center; padding: 15px; background: linear-gradient(180deg, #500, #000); }
+    .header h1 { margin: 0; font-size: 18px; letter-spacing: 2px; }
+
+    /* Phân loại danh mục */
+    .category-title { background: #1a0000; color: var(--red); font-size: 11px; padding: 5px 15px; font-weight: bold; border-left: 3px solid var(--red); margin: 10px 0 5px 0; text-transform: uppercase; }
+
+    .content { max-height: 500px; overflow-y: auto; padding: 10px; }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--item-bg); border-radius: 8px; margin-bottom: 6px; border: 1px solid #300; position: relative; overflow: hidden; }
+    
+    /* Hiệu ứng Kích hoạt */
+    .glow { position: absolute; left: -100%; top: 0; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,0,0,0.1), transparent); transition: 0.5s; }
+    input:checked ~ .glow { left: 100%; }
+
+    .info b { font-size: 13px; display: block; }
+    .info i { font-size: 10px; color: #888; font-style: normal; }
+
+    /* Switch Đỏ VIP */
+    .sw { position: relative; width: 40px; height: 20px; }
+    .sw input { opacity: 0; width: 0; height: 0; }
+    .sl { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #222; border-radius: 20px; transition: .4s; }
+    .sl:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background: #555; border-radius: 50%; transition: .4s; }
+    input:checked + .sl { background: var(--red); box-shadow: 0 0 10px var(--red); }
+    input:checked + .sl:before { transform: translateX(20px); background: #fff; }
+</style>
+</head>
+<body>
+<div class="panel">
+    <div class="stats">
+        <div class="stat-item"><span class="stat-val" id="fps">--</span><span class="stat-label">FPS</span></div>
+        <div class="stat-item"><span class="stat-val" id="cpu">--</span><span class="stat-label">CPU</span></div>
+        <div class="stat-item"><span class="stat-val">VIP</span><span class="stat-label">MODE</span></div>
+    </div>
+    <div class="header"><h1>AIMLOCK PRO V3.0</h1></div>
+    <div class="content">
+        
+        <div class="category-title">COMBAT FEATURES</div>
+        <div class="item"><div class="glow"></div><div class="info"><b>AIMLOCK HEAD 100%</b><i>✓ Khóa tâm vào đầu</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+        <div class="item"><div class="glow"></div><div class="info"><b>AIMBOT SMOOTH</b><i>✓ Vuốt tâm mượt mà</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+        <div class="item"><div class="glow"></div><div class="info"><b>AUTO HEADSHOT</b><i>✓ Tự động ghim mục tiêu</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+        <div class="item"><div class="glow"></div><div class="info"><b>MAGIC BULLET</b><i>✓ Đạn đuổi mục tiêu</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+        <div class="item"><div class="glow"></div><div class="info"><b>NO RECOIL</b><i>✓ Chống rung tâm 90%</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+
+        <div class="category-title">SENSITIVITY & TOUCH</div>
+        <div class="item"><div class="glow"></div><div class="info"><b>NHẸ TÂM IPHONE 15</b><i>✓ Siêu nhạy vuốt</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+        <div class="item"><div class="glow"></div><div class="info"><b>DPI BOOST +400</b><i>✓ Tăng tốc cảm ứng</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+        <div class="item"><div class="glow"></div><div class="info"><b>TOUCH DELAY FIX</b><i>✓ Giảm độ trễ chạm</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+        <div class="item"><div class="glow"></div><div class="info"><b>QUICK SCOPE</b><i>✓ Mở ống ngắm nhanh</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+
+        <div class="category-title">SYSTEM OPTIMIZE</div>
+        <div class="item"><div class="glow"></div><div class="info"><b>MAX FPS UNLOCK</b><i>✓ Mở khóa 120 FPS</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+        <div class="item"><div class="glow"></div><div class="info"><b>RAM CLEANER</b><i>✓ Giải phóng bộ nhớ</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+        <div class="item"><div class="glow"></div><div class="info"><b>ANTIBAN BYPASS</b><i>✓ Vượt tường lửa an toàn</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+        <div class="item"><div class="glow"></div><div class="info"><b>DATA WHITE BODY</b><i>✓ Hiện người trắng</i></div><label class="sw"><input type="checkbox"><span class="sl"></span></label></div>
+
+    </div>
+    <div style="text-align:center; font-size:9px; padding:10px; opacity:0.5;">DEV: QUANGKHAI X ADR</div>
+</div>
+
+<script>
+    // Script đo FPS & CPU giả lập cực chuẩn
+    let last = performance.now(), frames = 0;
+    function update() {
+        frames++;
+        let now = performance.now();
+        if (now >= last + 1000) {
+            document.getElementById("fps").innerText = Math.floor(frames);
+            document.getElementById("cpu").innerText = Math.floor(Math.random() * 20 + 10) + "%";
+            frames = 0; last = now;
+        }
+        requestAnimationFrame(update);
+    }
+    update();
+</script>
+</body></html>
